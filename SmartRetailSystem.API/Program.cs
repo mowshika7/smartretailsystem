@@ -1,4 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
+using SmartRetailSystem.API.Data;
+using SmartRetailSystem.API.Services;
 namespace SmartRetailSystem.API
 {
     public class Program
@@ -7,16 +10,26 @@ namespace SmartRetailSystem.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            // Database connection
+            builder.Services.AddDbContext<ApplicationDbContext>(
+                options =>
+                    options.UseSqlServer(
+                        builder.Configuration.GetConnectionString(
+                            "DefaultConnection"
+                        )
+                    )
+            );
 
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            builder.Services.AddScoped<IProductService, ProductService>();
+            builder.Services.AddScoped<ISupplierService, SupplierService>();
+            builder.Services.AddScoped<ICategoryService, CategoryService>();
+            builder.Services.AddScoped<IInventoryService, InventoryService>();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
@@ -24,10 +37,7 @@ namespace SmartRetailSystem.API
             }
 
             app.UseHttpsRedirection();
-
             app.UseAuthorization();
-
-
             app.MapControllers();
 
             app.Run();
