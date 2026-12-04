@@ -1,0 +1,136 @@
+
+<div class="orders-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Sales & Orders</h1>
+      <p>Monitor customer orders and track sales performance.</p>
+    </div>
+
+    <button class="export-btn">↓ Export Report</button>
+  </header>
+
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">▤</div>
+      <div>
+        <span>Total Orders</span>
+        <h2>0</h2>
+        <small>All customer orders</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon teal">✓</div>
+      <div>
+        <span>Completed Orders</span>
+        <h2>0</h2>
+        <small>Successfully delivered</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">◷</div>
+      <div>
+        <span>Pending Orders</span>
+        <h2>0</h2>
+        <small>Awaiting processing</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon indigo">₹</div>
+      <div>
+        <span>Total Sales</span>
+        <h2>₹0.00</h2>
+        <small>Overall sales revenue</small>
+      </div>
+    </div>
+
+  </section>
+
+
+  <section class="orders-panel">
+
+    <div class="panel-header">
+      <div>
+        <h2>Order Management</h2>
+        <p>View and monitor all customer orders.</p>
+      </div>
+    </div>
+
+
+    <div class="filter-bar">
+
+      <input type="text"
+             placeholder="Search order ID or customer..."
+             aria-label="Search orders" />
+
+      <select aria-label="Filter by order status">
+        <option value="">All Order Status</option>
+        <option>Pending</option>
+        <option>Processing</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+      </select>
+
+      <select aria-label="Filter by payment status">
+        <option value="">All Payment Status</option>
+        <option>Paid</option>
+        <option>Pending</option>
+        <option>Failed</option>
+        <option>Refunded</option>
+      </select>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Order Date</th>
+            <th>Items</th>
+            <th>Total Amount</th>
+            <th>Payment Status</th>
+            <th>Order Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="8" class="empty-state">
+              Order information will be loaded from the database.
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <section class="bottom-panel">
+
+    <div>
+      <h3>Order Management Overview</h3>
+      <p>
+        Track order processing, payment completion and delivery status
+        from one place.
+      </p>
+    </div>
+
+    <div class="overview-icon">▤</div>
+
+  </section>
+
+</div>

@@ -1,0 +1,141 @@
+
+<div class="staff-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Staff Management</h1>
+      <p>Create, manage and monitor your retail staff members.</p>
+    </div>
+    <button class="primary-btn">+ Add New Staff</button>
+  </header>
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">♙</div>
+      <div>
+        <span>Total Staff</span>
+        <h2>{{ totalStaff }}</h2>
+        <small>Registered staff members</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon teal">✓</div>
+      <div>
+        <span>Active Staff</span>
+        <h2>{{ activeStaff }}</h2>
+        <small>Currently active accounts</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">◷</div>
+      <div>
+        <span>On Leave</span>
+        <h2>{{ onLeaveStaff }}</h2>
+        <small>Staff currently on leave</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon indigo">⊘</div>
+      <div>
+        <span>Inactive Staff</span>
+        <h2>{{ inactiveStaff }}</h2>
+        <small>Inactive staff accounts</small>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="staff-panel">
+
+    <div class="panel-header">
+      <div>
+        <h2>Staff Directory</h2>
+        <p>View and manage registered staff accounts.</p>
+      </div>
+      <button type="button" (click)="loadStaff()">Refresh</button>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text"
+             placeholder="Search by name or email..."
+             aria-label="Search staff"
+             [(ngModel)]="searchText" />
+
+      <select aria-label="Filter staff by status"
+              [(ngModel)]="selectedStatus">
+        <option value="">All Staff</option>
+        <option value="Active">Active</option>
+        <option value="On Leave">On Leave</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+    </div>
+
+    @if (isLoading) {
+    <p class="empty-state">Loading staff details...</p>
+    }
+
+    @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    @if (!isLoading && !errorMessage) {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Staff ID</th>
+            <th>Staff Name</th>
+            <th>Email Address</th>
+            <th>Department</th>
+            <th>Joined Date</th>
+            <th>Account Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (staff of filteredStaff; track staff.userId) {
+          <tr>
+            <td>{{ staff.employeeCode }}</td>
+            <td>{{ staff.fullName }}</td>
+            <td>{{ staff.email }}</td>
+            <td>{{ staff.department }}</td>
+            <td>{{ staff.joiningDate | date:'dd MMM yyyy' }}</td>
+            <td>
+              <span class="status-badge"
+                    [class.active]="staff.employmentStatus === 'Active'"
+                    [class.inactive]="staff.employmentStatus === 'Inactive'"
+                    [class.on-leave]="staff.employmentStatus === 'On Leave'">
+                {{ staff.employmentStatus }}
+              </span>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="6" class="empty-state">
+              No staff records found.
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+
+  </section>
+
+  <section class="info-panel">
+    <div>
+      <h3>Staff Account Management</h3>
+      <p>
+        Admin can create staff accounts, review staff details
+        and manage account access.
+      </p>
+    </div>
+    <div class="info-icon">♙</div>
+  </section>
+
+</div>

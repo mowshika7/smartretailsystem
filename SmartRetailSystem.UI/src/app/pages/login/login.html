@@ -1,0 +1,49 @@
+
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="brand">
+      <div class="brand-icon">SR</div>
+      <h1>SmartRetail</h1>
+      <p>Management System</p>
+    </div>
+
+    <h2>Welcome Back!</h2>
+    <p class="subtitle">Sign in to your Admin account</p>
+
+    <form (ngSubmit)="login()">
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email"
+               name="email"
+               [(ngModel)]="email"
+               placeholder="Enter your email address"
+               required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               [(ngModel)]="password"
+               placeholder="Enter your password"
+               required>
+      </div>
+
+      @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+      }
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Signing in...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <p class="footer">© 2026 SmartRetail Management System</p>
+
+  </div>
+
+</div>
