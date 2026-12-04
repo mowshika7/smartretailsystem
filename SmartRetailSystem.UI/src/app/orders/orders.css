@@ -1,0 +1,181 @@
+
+.orders-page {
+  padding: 30px;
+  color: #0F172A;
+}
+
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+  .orders-header h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  .orders-header p {
+    color: #64748B;
+    font-size: 14px;
+  }
+
+.orders-count {
+  background: #DBEAFE;
+  color: #2563EB;
+  padding: 9px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.order-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #FFFFFF;
+  padding: 20px;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+  .stat-icon.blue {
+    background: #DBEAFE;
+    color: #2563EB;
+  }
+
+  .stat-icon.green {
+    background: #DCFCE7;
+    color: #16A34A;
+  }
+
+  .stat-icon.orange {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+
+.stat-card p {
+  color: #64748B;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.stat-card h3 {
+  font-size: 23px;
+}
+
+.orders-section h3 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.order-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.order-label {
+  color: #64748B;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.order-top h4 {
+  font-size: 16px;
+}
+
+.order-status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+  .order-status.delivered {
+    background: #DCFCE7;
+    color: #16A34A;
+  }
+
+  .order-status.shipped {
+    background: #DBEAFE;
+    color: #2563EB;
+  }
+
+  .order-status.processing {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+
+.order-info {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  gap: 20px;
+  padding-top: 18px;
+}
+
+  .order-info p {
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.5;
+  }
+
+  .order-info .order-amount {
+    font-weight: 700;
+    color: #2563EB;
+  }
+
+@media (max-width: 900px) {
+  .order-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .orders-page {
+    padding: 16px;
+  }
+
+  .order-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .order-info {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .orders-header h2 {
+    font-size: 22px;
+  }
+}

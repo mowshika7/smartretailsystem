@@ -19,6 +19,17 @@ namespace SmartRetailSystem.API
                         ReferenceHandler.IgnoreCycles;
                 });
 
+            // Configure CORS for Angular frontend
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAngular", policy =>
+                {
+                    policy.WithOrigins("http://localhost:59984")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
+
             // Register ApplicationDbContext
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
@@ -30,6 +41,16 @@ namespace SmartRetailSystem.API
 
             var app = builder.Build();
 
+            // Test SQL Server Database Connection
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider
+                    .GetRequiredService<ApplicationDbContext>();
+
+                Console.WriteLine(
+                    "Database Connected: " + db.Database.CanConnect());
+            }
+
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
@@ -38,6 +59,9 @@ namespace SmartRetailSystem.API
             }
 
             app.UseHttpsRedirection();
+
+            // Enable CORS
+            app.UseCors("AllowAngular");
 
             app.UseAuthorization();
 

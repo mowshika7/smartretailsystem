@@ -1,0 +1,101 @@
+
+<div class="cart-page">
+
+  <div class="cart-header">
+    <div>
+      <h2>My Cart</h2>
+      <p>Review your selected products before checkout.</p>
+    </div>
+
+    <span class="cart-count">
+      {{ cartItems.length }} Items
+    </span>
+  </div>
+
+  <div class="cart-layout">
+
+    <!-- Cart Products -->
+    <section class="cart-products">
+
+      <div class="empty-cart" *ngIf="cartItems.length === 0">
+        <div class="empty-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Browse products and add your favourites here.</p>
+        <a routerLink="/products">Browse Products</a>
+      </div>
+
+      <div class="cart-item" *ngFor="let item of cartItems">
+
+        <div class="cart-item-image">
+          {{ item.image }}
+        </div>
+
+        <div class="cart-item-details">
+          <span class="cart-item-category">
+            {{ item.category }}
+          </span>
+
+          <h3>{{ item.name }}</h3>
+
+          <p>{{ item.description }}</p>
+
+          <h4>₹{{ item.price | number }}</h4>
+        </div>
+
+        <div class="cart-item-actions">
+
+          <div class="quantity-control">
+            <button (click)="decreaseQuantity(item)">−</button>
+
+            <span>{{ item.quantity }}</span>
+
+            <button (click)="increaseQuantity(item)">+</button>
+          </div>
+
+          <button class="remove-btn" (click)="removeItem(item)">
+            Remove
+          </button>
+
+        </div>
+
+        <div class="item-total">
+          ₹{{ item.price * item.quantity | number }}
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Order Summary -->
+    <aside class="cart-summary" *ngIf="cartItems.length > 0">
+
+      <h3>Order Summary</h3>
+
+      <div class="summary-row">
+        <span>Items ({{ totalItems }})</span>
+        <span>₹{{ totalAmount | number }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Delivery</span>
+        <span class="free-delivery">FREE</span>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-total">
+        <span>Total Amount</span>
+        <strong>₹{{ totalAmount | number }}</strong>
+      </div>
+
+      <a routerLink="/checkout" class="checkout-btn">
+        Proceed to Checkout
+      </a>
+
+      <p class="secure-note">Secure and easy checkout</p>
+
+    </aside>
+
+  </div>
+
+</div>

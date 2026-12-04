@@ -1,0 +1,54 @@
+
+<div class="checkout-container">
+
+  <h2>Checkout</h2>
+  <p>Select your preferred payment method.</p>
+
+  <div class="payment-section">
+
+    <h3>Payment Methods</h3>
+
+    <button type="button"
+            [class.selected]="selectedPayment === 'UPI'"
+            [disabled]="loading"
+            (click)="selectPayment('UPI')">
+
+      UPI (Google Pay / PhonePe / Paytm)
+
+    </button>
+
+    <button type="button"
+            [class.selected]="selectedPayment === 'Card'"
+            [disabled]="loading"
+            (click)="selectPayment('Card')">
+
+      Credit / Debit Card
+
+    </button>
+
+    <button type="button"
+            [class.selected]="selectedPayment === 'COD'"
+            [disabled]="loading"
+            (click)="selectPayment('COD')">
+
+      Cash on Delivery
+
+    </button>
+
+  </div>
+
+  <p class="selected-method">
+    Selected payment:
+    <strong>{{ selectedPayment }}</strong>
+  </p>
+
+  <button class="place-order"
+          type="button"
+          [disabled]="loading"
+          (click)="placeOrder()">
+
+    {{ loading ? 'Processing Order...' : 'Place Order' }}
+
+  </button>
+
+</div>
