@@ -1,0 +1,168 @@
+
+<div class="inventory-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Inventory Management</h1>
+      <p>Monitor and manage your store stock</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadData()">
+      ↻ Refresh
+    </button>
+  </header>
+
+  @if (successMessage) {
+  <p class="success-message">{{ successMessage }}</p>
+  }
+
+  @if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  @if (loading) {
+  <p class="loading-message">Loading inventory...</p>
+  }
+
+  @if (!loading && !errorMessage) {
+
+  <section class="inventory-summary">
+
+    <div class="summary-card">
+      <h3>Total Inventory Records</h3>
+      <h2>{{ inventory.length }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <h3>Low Stock</h3>
+      <h2>{{ lowStockCount }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <h3>Out of Stock</h3>
+      <h2>{{ outOfStockCount }}</h2>
+    </div>
+
+  </section>
+
+  <section class="inventory-list">
+
+    <div class="inventory-toolbar">
+      <h2>Inventory List</h2>
+
+      <div class="inventory-filters">
+
+        <input type="text"
+               placeholder="Search product..."
+               [(ngModel)]="searchText" />
+
+        <select [(ngModel)]="selectedStatus">
+          <option value="All">All Stock Status</option>
+          <option value="In Stock">In Stock</option>
+          <option value="Low Stock">Low Stock</option>
+          <option value="Out of Stock">Out of Stock</option>
+        </select>
+
+      </div>
+    </div>
+
+    <div class="table-container">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Inventory ID</th>
+            <th>Product Name</th>
+            <th>Available Stock</th>
+            <th>Reorder Level</th>
+            <th>Stock Status</th>
+            <th>Last Updated</th>
+            <th>TEST ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (item of filteredInventory; track item.inventoryId) {
+
+          <tr>
+            <td>{{ item.inventoryId }}</td>
+
+            <td class="product-name">
+              {{ getProductName(item.productId) }}
+            </td>
+
+            <td>
+              @if (editingProductId === item.productId) {
+              <input class="quantity-input"
+                     type="number"
+                     min="0"
+                     step="1"
+                     [(ngModel)]="editedQuantity" />
+              } @else {
+              {{ item.quantity }}
+              }
+            </td>
+
+            <td>{{ item.reorderLevel }}</td>
+
+            <td>
+              <span class="status-badge"
+                    [class.in-stock]="getStockStatus(item.quantity, item.reorderLevel) === 'In Stock'"
+                    [class.low-stock]="getStockStatus(item.quantity, item.reorderLevel) === 'Low Stock'"
+                    [class.out-stock]="getStockStatus(item.quantity, item.reorderLevel) === 'Out of Stock'">
+                {{ getStockStatus(item.quantity, item.reorderLevel) }}
+              </span>
+            </td>
+
+            <td>{{ item.lastUpdated | date:'dd-MM-yyyy' }}</td>
+
+            <td class="action-buttons">
+
+              @if (editingProductId === item.productId) {
+
+              <button class="save-btn"
+                      [disabled]="saving"
+                      (click)="saveQuantity(item)">
+                {{ saving ? 'Saving...' : 'Save' }}
+              </button>
+
+              <button class="cancel-btn"
+                      [disabled]="saving"
+                      (click)="cancelEdit()">
+                Cancel
+              </button>
+
+              } @else {
+
+              <button class="edit-btn"
+                      (click)="startEdit(item)">
+                Edit
+              </button>
+
+              }
+
+            </td>
+          </tr>
+
+          } @empty {
+          <tr>
+            <td colspan="7" class="empty-message">
+              No inventory records found.
+            </td>
+          </tr>
+          }
+
+        </tbody>
+      </table>
+
+    </div>
+
+    <p class="record-count">
+      Showing {{ filteredInventory.length }} of {{ inventory.length }} records
+    </p>
+
+  </section>
+  }
+
+</div>

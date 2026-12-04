@@ -56,5 +56,11 @@ namespace SmartRetailSystem.API.Controllers
             var lowStockItems = await _inventoryService.GetLowStockItemsAsync();
             return Ok(lowStockItems);
         }
+        [HttpGet("activity")]
+        public async Task<IActionResult> GetStockActivity()
+        {
+            var activities = await _inventoryService.GetStockActivityAsync();
+            return Ok(activities);
+        }
     }
 }

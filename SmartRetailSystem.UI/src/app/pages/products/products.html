@@ -1,0 +1,175 @@
+
+<div class="products-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Products</h1>
+      <p>Manage your store products</p>
+    </div>
+
+    <button class="add-btn" (click)="openAddForm()">
+      + Add Product
+    </button>
+  </header>
+
+  @if (successMessage) {
+  <p class="success-message">{{ successMessage }}</p>
+  }
+
+  @if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  @if (showForm) {
+  <section class="product-form">
+
+    <h2>
+      {{ editingProductId === null ? 'Add New Product' : 'Edit Product' }}
+    </h2>
+
+    <form (ngSubmit)="saveProduct()">
+
+      <label>Product Name *</label>
+      <input type="text"
+             name="productName"
+             [(ngModel)]="formProduct.productName"
+             placeholder="Enter product name"
+             required>
+
+      <label>Category *</label>
+      <select name="categoryId"
+              [(ngModel)]="formProduct.categoryId"
+              required>
+        <option [ngValue]="0">Select Category</option>
+
+        @for (category of categories; track category.categoryId) {
+        <option [ngValue]="category.categoryId">
+          {{ category.categoryName }}
+        </option>
+        }
+      </select>
+
+      <label>Supplier *</label>
+      <select name="supplierId"
+              [(ngModel)]="formProduct.supplierId"
+              required>
+        <option [ngValue]="0">Select Supplier</option>
+
+        @for (supplier of suppliers; track supplier.supplierId) {
+        <option [ngValue]="supplier.supplierId">
+          {{ supplier.supplierName }}
+        </option>
+        }
+      </select>
+
+      <label>Price *</label>
+      <input type="number"
+             name="price"
+             [(ngModel)]="formProduct.price"
+             min="0.01"
+             step="0.01"
+             required>
+
+      <label>Barcode *</label>
+      <input type="text"
+             name="barcode"
+             [(ngModel)]="formProduct.barcode"
+             placeholder="Enter barcode"
+             required>
+
+      <label>Description</label>
+      <textarea name="description"
+                [(ngModel)]="formProduct.description"
+                placeholder="Enter description"></textarea>
+
+      <div class="form-actions">
+        <button type="submit"
+                class="save-btn"
+                [disabled]="saving">
+          {{ saving ? 'Saving...' : 'Save Product' }}
+        </button>
+
+        <button type="button"
+                class="cancel-btn"
+                (click)="cancelForm()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </section>
+  }
+
+  <section class="product-summary">
+    <div class="summary-card">
+      <h3>Total Products</h3>
+      <h2>{{ products.length }}</h2>
+    </div>
+  </section>
+
+  <section class="product-list">
+
+    <div class="list-header">
+      <h2>Product List</h2>
+
+      <input type="text"
+             placeholder="Search products..."
+             [(ngModel)]="searchText">
+    </div>
+
+    @if (loading) {
+    <p>Loading products...</p>
+    }
+
+    @if (!loading) {
+    <table>
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th>Supplier</th>
+          <th>Price</th>
+          <th>Barcode</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (product of filteredProducts; track product.productId) {
+        <tr>
+          <td>{{ product.productId }}</td>
+          <td>{{ product.productName }}</td>
+          <td>{{ getCategoryName(product.categoryId) }}</td>
+          <td>{{ getSupplierName(product.supplierId) }}</td>
+          <td>₹{{ product.price }}</td>
+          <td>{{ product.barcode }}</td>
+          <td>{{ product.description }}</td>
+
+          <td>
+            <button class="edit-btn"
+                    (click)="editProduct(product)">
+              Edit
+            </button>
+
+            <button class="delete-btn"
+                    (click)="deleteProduct(product)">
+              Delete
+            </button>
+          </td>
+        </tr>
+        }
+
+        @if (filteredProducts.length === 0) {
+        <tr>
+          <td colspan="8">No products found</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    }
+
+  </section>
+
+</div>

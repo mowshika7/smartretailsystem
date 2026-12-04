@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using SmartRetailSystem.API.Data;
 using SmartRetailSystem.API.Services;
+
 namespace SmartRetailSystem.API
 {
     public class Program
@@ -10,7 +11,7 @@ namespace SmartRetailSystem.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Database connection
+            // Database Connection
             builder.Services.AddDbContext<ApplicationDbContext>(
                 options =>
                     options.UseSqlServer(
@@ -20,24 +21,42 @@ namespace SmartRetailSystem.API
                     )
             );
 
+            // Controllers
             builder.Services.AddControllers();
+
+            // CORS Configuration
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAngular",
+                    policy =>
+                    {
+                        policy.WithOrigins("http://localhost:4200")
+                              .AllowAnyHeader()
+                              .AllowAnyMethod();
+                    });
+            });
+
+            // Service Registration
             builder.Services.AddScoped<IProductService, ProductService>();
             builder.Services.AddScoped<ISupplierService, SupplierService>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<IInventoryService, InventoryService>();
+
+            // Swagger Configuration
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
             var app = builder.Build();
 
-            if (app.Environment.IsDevelopment())
-            {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
+            // Middleware
+            app.UseSwagger();
+            app.UseSwaggerUI();
+
+            app.UseCors("AllowAngular");
 
             app.UseHttpsRedirection();
             app.UseAuthorization();
+
             app.MapControllers();
 
             app.Run();

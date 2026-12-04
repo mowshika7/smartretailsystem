@@ -19,6 +19,8 @@ namespace SmartRetailSystem.API.Data
         public DbSet<Supplier> Suppliers { get; set; }
 
         public DbSet<Inventory> Inventories { get; set; }
+        public DbSet<StockActivity> StockActivities { get; set; }
+        public DbSet<Attendance> Attendances { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

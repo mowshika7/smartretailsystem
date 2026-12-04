@@ -8,5 +8,7 @@ namespace SmartRetailSystem.API.Services
         Task<Inventory?> GetInventoryByProductIdAsync(int productId);
         Task<bool> UpdateInventoryAsync(int productId, int quantity);
         Task<List<Inventory>> GetLowStockItemsAsync();
+
+        Task<List<StockActivity>> GetStockActivityAsync();
     }
 }

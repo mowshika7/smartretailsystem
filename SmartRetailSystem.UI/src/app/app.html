@@ -1,0 +1,42 @@
+
+<nav class="top-nav">
+  <h2>Smart Retail</h2>
+
+  <div class="menu">
+    <button [class.active]="selectedPage === 'dashboard'"
+            (click)="showPage('dashboard')">
+      Dashboard
+    </button>
+
+    <button [class.active]="selectedPage === 'products'"
+            (click)="showPage('products')">
+      Products
+    </button>
+
+    <button [class.active]="selectedPage === 'inventory'"
+            (click)="showPage('inventory')">
+      Inventory
+    </button>
+
+    <button [class.active]="selectedPage === 'stock-alerts'"
+            (click)="showPage('stock-alerts')">
+      Stock Alerts
+    </button>
+  </div>
+</nav>
+
+@if (selectedPage === 'dashboard') {
+<app-staff-dashboard></app-staff-dashboard>
+}
+
+@if (selectedPage === 'products') {
+<app-products></app-products>
+}
+
+@if (selectedPage === 'inventory') {
+<app-inventory></app-inventory>
+}
+
+@if (selectedPage === 'stock-alerts') {
+<app-stock-alerts></app-stock-alerts>
+}

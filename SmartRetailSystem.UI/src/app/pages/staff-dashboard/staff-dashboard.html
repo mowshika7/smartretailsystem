@@ -1,0 +1,205 @@
+
+<div class="dashboard">
+
+  <!-- Welcome Banner -->
+  <section class="welcome-banner">
+    <div class="welcome-content">
+      <span class="welcome-label">SMART RETAIL • STAFF PORTAL</span>
+
+      <h1>Hello, {{ staffName || 'Staff' }}! 👋</h1>
+
+      <p>Welcome back! Here's your work overview for today.</p>
+
+      <div class="welcome-date">
+        <span>📅</span>
+        {{ todayDate | date:'fullDate' }}
+      </div>
+    </div>
+
+    <div class="welcome-decoration">
+      <div class="decoration-circle"></div>
+      <div class="decoration-circle small"></div>
+    </div>
+  </section>
+
+  <!-- Dashboard Statistics -->
+  <section class="stats">
+
+    <div class="stat-card attendance-card">
+      <div class="stat-top">
+        <div>
+          <h3>My Attendance</h3>
+          <h2 [style.color]="todayStatus === 'Present' ? '#16A34A' : '#F59E0B'">
+            {{ todayStatus }}
+          </h2>
+        </div>
+        <div class="stat-icon attendance-icon">✓</div>
+      </div>
+      <p>Today's attendance status</p>
+    </div>
+
+    <div class="stat-card days-card">
+      <div class="stat-top">
+        <div>
+          <h3>Total Days Present</h3>
+          <h2>{{ totalPresentDays }}</h2>
+        </div>
+        <div class="stat-icon days-icon">▦</div>
+      </div>
+      <p>Total attendance days</p>
+    </div>
+
+    <div class="stat-card activity-card">
+      <div class="stat-top">
+        <div>
+          <h3>Stock Activity</h3>
+          <h2>{{ stockActivities.length }}</h2>
+        </div>
+        <div class="stat-icon activity-icon">↗</div>
+      </div>
+      <p>Your recent stock updates</p>
+    </div>
+
+    <div class="stat-card alerts-card">
+      <div class="stat-top">
+        <div>
+          <h3>Stock Alerts</h3>
+          <h2>{{ totalAlerts }}</h2>
+        </div>
+        <div class="stat-icon alerts-icon">!</div>
+      </div>
+      <p>
+        Low Stock: {{ lowStockCount }}
+        | Out of Stock: {{ outOfStockCount }}
+      </p>
+    </div>
+
+  </section>
+
+  <!-- Attendance History -->
+  <section class="activity">
+
+    <div class="section-heading">
+      <div>
+        <h2>My Attendance History</h2>
+        <p>Your recorded attendance details</p>
+      </div>
+      <span class="section-icon">▦</span>
+    </div>
+
+    <div class="table-container"
+         *ngIf="attendance.length > 0; else noAttendance">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let record of attendance">
+            <td>{{ record.attendanceDate | date:'mediumDate' }}</td>
+            <td>{{ record.checkIn || '--' }}</td>
+            <td>{{ record.checkOut || '--' }}</td>
+            <td>
+              <span class="status-badge"
+                    [ngClass]="record.status?.toLowerCase() === 'present'
+                    ? 'status-present' : 'status-other'">
+                {{ record.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <ng-template #noAttendance>
+      <p class="empty-message">No attendance records available.</p>
+    </ng-template>
+
+  </section>
+
+  <!-- Stock Activity Timeline -->
+  <section class="activity">
+
+    <div class="section-heading">
+      <div>
+        <h2>Recent Stock Activities</h2>
+        <p>Track your recent inventory updates</p>
+      </div>
+      <span class="section-icon">↗</span>
+    </div>
+
+    <div class="timeline"
+         *ngIf="stockActivities.length > 0; else noActivity">
+
+      <div class="timeline-item"
+           *ngFor="let activity of stockActivities">
+
+        <div class="timeline-marker"></div>
+
+        <div class="timeline-content">
+
+          <div class="timeline-title">
+            <h3>Stock Quantity Updated</h3>
+            <span class="timeline-date">
+              {{ activity.updatedAt | date:'medium' }}
+            </span>
+          </div>
+
+          <p>
+            Product ID:
+            <strong>{{ activity.productId }}</strong>
+          </p>
+
+          <div class="quantity-details">
+            <span>
+              Previous:
+              <strong>{{ activity.previousQuantity }}</strong>
+            </span>
+
+            <span class="quantity-arrow">→</span>
+
+            <span>
+              Updated:
+              <strong>{{ activity.updatedQuantity }}</strong>
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <ng-template #noActivity>
+      <p class="empty-message">No stock activities available.</p>
+    </ng-template>
+
+  </section>
+
+  <!-- My Profile -->
+  <section class="activity">
+
+    <div class="section-heading">
+      <div>
+        <h2>My Profile</h2>
+        <p>Your personal information</p>
+      </div>
+      <span class="section-icon">👤</span>
+    </div>
+
+    <div class="profile-details">
+      <p><strong>Staff Name:</strong> {{ staffName || 'Not available' }}</p>
+      <p><strong>Email:</strong> {{ staffEmail || 'Not available' }}</p>
+      <p><strong>Role:</strong> {{ staffRole }}</p>
+    </div>
+
+  </section>
+
+</div>

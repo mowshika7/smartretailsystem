@@ -24,6 +24,7 @@ namespace SmartRetailSystem.API.Services
                 .FirstOrDefaultAsync(i => i.ProductId == productId);
         }
 
+
         public async Task<bool> UpdateInventoryAsync(int productId, int quantity)
         {
             var inventory = await _context.Inventories
@@ -32,17 +33,37 @@ namespace SmartRetailSystem.API.Services
             if (inventory == null)
                 return false;
 
+            int previousQuantity = inventory.Quantity;
+
             inventory.Quantity = quantity;
             inventory.LastUpdated = DateTime.UtcNow;
 
+            var activity = new StockActivity
+            {
+                ProductId = productId,
+                PreviousQuantity = previousQuantity,
+                UpdatedQuantity = quantity,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            _context.StockActivities.Add(activity);
+
             await _context.SaveChangesAsync();
+
             return true;
         }
+
 
         public async Task<List<Inventory>> GetLowStockItemsAsync()
         {
             return await _context.Inventories
                 .Where(i => i.Quantity <= i.ReorderLevel)
+                .ToListAsync();
+        }
+        public async Task<List<StockActivity>> GetStockActivityAsync()
+        {
+            return await _context.StockActivities
+                .OrderByDescending(a => a.UpdatedAt)
                 .ToListAsync();
         }
     }

@@ -18,6 +18,7 @@ namespace SmartRetailSystem.API.Controllers
         [HttpGet("db")]
         public async Task<IActionResult> CheckDatabase()
         {
+            
             bool connected = await _context.Database.CanConnectAsync();
 
             if (connected)
