@@ -1,0 +1,104 @@
+
+<div class="refunds-page">
+
+  <!-- Header -->
+  <div class="refunds-header">
+    <div>
+      <h2>Refund Status</h2>
+      <p>Track your refund requests and their current status.</p>
+    </div>
+
+    <span class="refund-count">
+      {{ totalRefunds }} Requests
+    </span>
+  </div>
+
+  <!-- Refund Statistics -->
+  <div class="refund-stats">
+
+    <div class="refund-stat-card">
+      <div class="refund-icon blue">↩</div>
+      <div>
+        <p>Total Refunds</p>
+        <h3>{{ totalRefunds }}</h3>
+      </div>
+    </div>
+
+    <div class="refund-stat-card">
+      <div class="refund-icon green">✓</div>
+      <div>
+        <p>Approved</p>
+        <h3>{{ approvedRefunds }}</h3>
+      </div>
+    </div>
+
+    <div class="refund-stat-card">
+      <div class="refund-icon orange">◷</div>
+      <div>
+        <p>Pending</p>
+        <h3>{{ pendingRefunds }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Refund Requests -->
+  <section class="refunds-section">
+
+    <h3>Recent Refund Requests</h3>
+
+    <div class="refund-list">
+
+      <div class="refund-card" *ngFor="let refund of refunds">
+
+        <div class="refund-card-top">
+
+          <div>
+            <span class="refund-label">Refund ID</span>
+            <h4>{{ refund.refundId }}</h4>
+          </div>
+
+          <span class="refund-status"
+                [ngClass]="{
+              'approved': refund.status === 'Approved',
+              'pending': refund.status === 'Pending',
+              'rejected': refund.status === 'Rejected'
+            }">
+            {{ refund.status }}
+          </span>
+
+        </div>
+
+        <div class="refund-details">
+
+          <div>
+            <span>Order ID</span>
+            <strong>{{ refund.orderId }}</strong>
+          </div>
+
+          <div>
+            <span>Request Date</span>
+            <strong>{{ refund.requestDate }}</strong>
+          </div>
+
+          <div>
+            <span>Reason</span>
+            <strong>{{ refund.reason }}</strong>
+          </div>
+
+          <div>
+            <span>Refund Amount</span>
+            <strong class="refund-amount">
+              ₹{{ refund.amount | number }}
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

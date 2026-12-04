@@ -1,6 +1,6 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using SmartRetailSystem.API.Models;
+using SmartRetail.API.Models;
 
 namespace SmartRetailSystem.API.Data
 {
@@ -12,14 +12,29 @@ namespace SmartRetailSystem.API.Data
         {
         }
 
+        // Admin Authentication
         public DbSet<User> Users { get; set; }
-
         public DbSet<Role> Roles { get; set; }
 
+        // Staff Management
         public DbSet<StaffProfile> StaffProfiles { get; set; }
 
-        protected override void OnModelCreating(
-            ModelBuilder modelBuilder)
+        // Customer Management
+        public DbSet<Customer> Customers { get; set; }
+
+        // Sales & Order Management
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderItem> OrderItems { get; set; }
+
+        // Payment Management
+        public DbSet<Payment> Payments { get; set; }
+        public DbSet<Refund> Refunds { get; set; }
+
+        // Product & Inventory Management
+        public DbSet<Product> Products { get; set; }
+        public DbSet<Inventory> Inventory { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 

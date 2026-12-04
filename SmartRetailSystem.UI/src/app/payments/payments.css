@@ -1,0 +1,174 @@
+
+.payments-page {
+  padding: 30px;
+  color: #0F172A;
+}
+
+.payments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+  .payments-header h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  .payments-header p {
+    color: #64748B;
+    font-size: 14px;
+  }
+
+.payment-count {
+  background: #DBEAFE;
+  color: #2563EB;
+  padding: 9px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.payment-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.payment-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.payment-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+  .payment-icon.blue {
+    background: #DBEAFE;
+    color: #2563EB;
+  }
+
+  .payment-icon.green {
+    background: #DCFCE7;
+    color: #16A34A;
+  }
+
+  .payment-icon.teal {
+    background: #CCFBF1;
+    color: #0D9488;
+  }
+
+.payment-stat-card p {
+  color: #64748B;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.payment-stat-card h3 {
+  font-size: 22px;
+}
+
+.transactions-section {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+  .transactions-section h3 {
+    font-size: 19px;
+    margin-bottom: 20px;
+  }
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+thead {
+  background: #F8FAFC;
+}
+
+th {
+  text-align: left;
+  padding: 15px 12px;
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+td {
+  padding: 17px 12px;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 13px;
+  color: #334155;
+}
+
+.transaction-id {
+  color: #2563EB;
+  font-weight: 600;
+}
+
+.payment-amount {
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.payment-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+  .payment-status.successful {
+    background: #DCFCE7;
+    color: #16A34A;
+  }
+
+  .payment-status.pending {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+
+@media (max-width: 900px) {
+  .payment-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .payments-page {
+    padding: 16px;
+  }
+
+  .payments-header h2 {
+    font-size: 22px;
+  }
+
+  .transactions-section {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,63 @@
+
+<header class="products-header">
+  <div>
+    <h2>Browse Products</h2>
+    <p>Explore our collection and find your favourites.</p>
+  </div>
+
+  <span class="product-count">
+    {{ filteredProducts.length }} Products
+  </span>
+</header>
+
+<section class="products-toolbar">
+  <input type="text"
+         placeholder="Search products..."
+         [(ngModel)]="searchText" />
+
+  <select [(ngModel)]="selectedCategory">
+    <option value="">All Categories</option>
+    <option *ngFor="let category of categories" [value]="category">
+      {{ category }}
+    </option>
+  </select>
+
+  <select [(ngModel)]="sortOption">
+    <option value="">Sort By</option>
+    <option value="lowToHigh">Price: Low to High</option>
+    <option value="highToLow">Price: High to Low</option>
+  </select>
+</section>
+
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<section class="products-grid" *ngIf="!errorMessage">
+
+  <div class="product-card"
+       *ngFor="let product of filteredProducts">
+    <div class="product-image">
+      {{ product.image }}
+    </div>
+
+    <div class="product-details">
+      <span class="product-tag">{{ product.tag }}</span>
+
+      <h3>{{ product.name }}</h3>
+
+      <p>{{ product.description }}</p>
+
+      <h3 class="product-price">
+        ₹{{ product.price | number }}
+      </h3>
+
+      <button (click)="addToCart(product)">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <p *ngIf="!loading && filteredProducts.length === 0">
+    No products found. Try another search.
+  </p>
+
+</section>

@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
@@ -22,7 +21,7 @@ export interface LoginResponse {
 })
 export class AuthService {
 
-  private apiUrl = 'https://localhost:7195/api/Auth';
+  private apiUrl = 'http://localhost:5259/api/Auth';
 
   constructor(private http: HttpClient) { }
 

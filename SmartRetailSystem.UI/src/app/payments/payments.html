@@ -1,0 +1,125 @@
+
+<div class="payments-page">
+
+  <!-- Page Header -->
+  <div class="payments-header">
+    <div>
+      <h2>Payment History</h2>
+      <p>View your transactions and payment details.</p>
+    </div>
+
+    <span class="payment-count">
+      {{ totalPayments }} Transactions
+    </span>
+  </div>
+
+  <!-- Payment Statistics -->
+  <div class="payment-stats">
+
+    <!-- Total Transactions -->
+    <div class="payment-stat-card">
+      <div class="payment-icon blue">₹</div>
+
+      <div>
+        <p>Total Transactions</p>
+        <h3>{{ totalPayments }}</h3>
+      </div>
+    </div>
+
+    <!-- Successful Payments -->
+    <div class="payment-stat-card">
+      <div class="payment-icon green">✓</div>
+
+      <div>
+        <p>Successful Payments</p>
+        <h3>{{ successfulPayments }}</h3>
+      </div>
+    </div>
+
+    <!-- Total Paid -->
+    <div class="payment-stat-card">
+      <div class="payment-icon teal">₹</div>
+
+      <div>
+        <p>Total Paid</p>
+        <h3>₹{{ totalAmount }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Transactions Table -->
+  <section class="transactions-section">
+
+    <h3>Recent Transactions</h3>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <!-- Table Header -->
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Payment Method</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <!-- Table Body -->
+        <tbody>
+
+          <tr *ngFor="let payment of payments">
+
+            <td class="transaction-id">
+              {{ payment.transactionId }}
+            </td>
+
+            <td>
+              {{ payment.orderId }}
+            </td>
+
+            <td>
+              {{ payment.date }}
+            </td>
+
+            <td>
+              {{ payment.method }}
+            </td>
+
+            <td class="payment-amount">
+              ₹{{ payment.amount }}
+            </td>
+
+            <td>
+              <span class="payment-status"
+                    [class.successful]="payment.status === 'Successful'"
+                    [class.pending]="payment.status === 'Pending'"
+                    [class.rejected]="payment.status === 'Rejected'">
+
+                {{ payment.status }}
+
+              </span>
+            </td>
+
+          </tr>
+
+          <!-- Empty State -->
+          <tr *ngIf="payments.length === 0">
+            <td colspan="6" class="empty-state">
+              No payment transactions found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>

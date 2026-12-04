@@ -1,0 +1,114 @@
+
+<div class="orders-page">
+
+  <!-- Page Header -->
+  <div class="orders-header">
+    <div>
+      <h2>My Orders</h2>
+      <p>Track and manage your recent purchases.</p>
+    </div>
+
+    <span class="orders-count">
+      {{ totalOrders }} Orders
+    </span>
+  </div>
+
+  <!-- Order Statistics -->
+  <div class="order-stats">
+
+    <!-- Total Orders -->
+    <div class="stat-card">
+      <div class="stat-icon blue">📦</div>
+
+      <div>
+        <p>Total Orders</p>
+        <h3>{{ totalOrders }}</h3>
+      </div>
+    </div>
+
+    <!-- Delivered Orders -->
+    <div class="stat-card">
+      <div class="stat-icon green">✓</div>
+
+      <div>
+        <p>Delivered</p>
+        <h3>{{ deliveredOrders }}</h3>
+      </div>
+    </div>
+
+    <!-- Pending Orders -->
+    <div class="stat-card">
+      <div class="stat-icon orange">⏳</div>
+
+      <div>
+        <p>In Progress</p>
+        <h3>{{ pendingOrders }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Orders List -->
+  <section class="orders-section">
+
+    <h3>Recent Orders</h3>
+
+    <div class="order-card"
+         *ngFor="let order of orders">
+
+      <!-- Order Header -->
+      <div class="order-top">
+
+        <div>
+          <span class="order-label">Order ID</span>
+          <h4>{{ order.id }}</h4>
+        </div>
+
+        <span class="order-status"
+              [class.delivered]="order.status === 'Delivered'"
+              [class.shipped]="order.status === 'Shipped'"
+              [class.processing]="order.status === 'Processing'">
+
+          {{ order.status }}
+
+        </span>
+
+      </div>
+
+      <!-- Order Details -->
+      <div class="order-info">
+
+        <div>
+          <span class="order-label">Order Date</span>
+          <p>{{ order.date }}</p>
+        </div>
+
+        <div>
+          <span class="order-label">Products</span>
+          <p>{{ order.items.join(', ') }}</p>
+        </div>
+
+        <div>
+          <span class="order-label">Payment</span>
+          <p>{{ order.paymentStatus }}</p>
+        </div>
+
+        <div>
+          <span class="order-label">Total Amount</span>
+          <p class="order-amount">
+            ₹{{ order.amount }}
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="orders.length === 0">
+      <p>No orders found.</p>
+    </div>
+
+  </section>
+
+</div>

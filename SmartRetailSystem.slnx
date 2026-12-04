@@ -1,3 +1,7 @@
 <Solution>
   <Project Path="SmartRetailSystem.API/SmartRetailSystem.API.csproj" />
+  <Project Path="SmartRetailSystem.UI/SmartRetailSystem.UI.esproj">
+    <Build />
+    <Deploy />
+  </Project>
 </Solution>

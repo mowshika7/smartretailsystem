@@ -1,9 +1,9 @@
-
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using System.Text.Json.Serialization;
 using SmartRetailSystem.API.Services;
-using Microsoft.EntityFrameworkCore;
 using SmartRetailSystem.API.Data;
 
 namespace SmartRetailSystem.API
@@ -13,6 +13,7 @@ namespace SmartRetailSystem.API
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("AllowAngular", policy =>
@@ -22,6 +23,7 @@ namespace SmartRetailSystem.API
                           .AllowAnyMethod();
                 });
             });
+
             Console.WriteLine("Environment: " + builder.Environment.EnvironmentName);
 
             // Database connection
@@ -35,10 +37,19 @@ namespace SmartRetailSystem.API
             );
 
             // Add services to the container.
+            builder.Services.AddControllers()
+                .AddJsonOptions(options =>
+                {
+                    options.JsonSerializerOptions.ReferenceHandler =
+                        ReferenceHandler.IgnoreCycles;
+                });
+
+            // Register Admin authentication services
             builder.Services.AddScoped<AuthService>();
             builder.Services.AddScoped<TokenService>();
+
+            // JWT Authentication
             var jwtKey = builder.Configuration["Jwt:Key"];
-            
 
             if (string.IsNullOrWhiteSpace(jwtKey))
             {
@@ -72,8 +83,8 @@ namespace SmartRetailSystem.API
                     ClockSkew = TimeSpan.Zero
                 };
             });
-            builder.Services.AddControllers();
 
+            // Swagger/OpenAPI
             builder.Services.AddEndpointsApiExplorer();
 
             builder.Services.AddSwaggerGen(options =>
@@ -89,25 +100,32 @@ namespace SmartRetailSystem.API
                 });
 
                 options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
-    {
-        {
-            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
-            {
-                Reference = new Microsoft.OpenApi.Models.OpenApiReference
                 {
-                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            Array.Empty<string>()
-        }
-    });
+                    {
+                        new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+                        {
+                            Reference = new Microsoft.OpenApi.Models.OpenApiReference
+                            {
+                                Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
+                        Array.Empty<string>()
+                    }
+                });
             });
-
 
             var app = builder.Build();
 
-            app.UseCors("AllowAngular");
+            // Test SQL Server Database Connection
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider
+                    .GetRequiredService<ApplicationDbContext>();
+
+                Console.WriteLine(
+                    "Database Connected: " + db.Database.CanConnect());
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -117,6 +135,8 @@ namespace SmartRetailSystem.API
             }
 
             app.UseHttpsRedirection();
+
+            app.UseCors("AllowAngular");
 
             app.UseAuthentication();
 

@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -32,7 +31,7 @@ export interface StaffListResponse {
 })
 export class StaffService {
 
-  private apiUrl = 'https://localhost:7195/api/Staff';
+  private apiUrl = 'http://localhost:5259/api/Staff';
 
   constructor(private http: HttpClient) { }
 
