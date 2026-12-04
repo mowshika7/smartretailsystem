@@ -2,17 +2,11 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "type": "edge",
-      "request": "launch",
-      "name": "localhost (Edge)",
-      "url": "http://localhost:59984",
-      "webRoot": "${workspaceFolder}"
-    },
-    {
+      "name": "SmartRetail Angular (Chrome)",
       "type": "chrome",
       "request": "launch",
-      "name": "localhost (Chrome)",
-      "url": "http://localhost:59984",
+      "preLaunchTask": "npm: start",
+      "url": "http://localhost:4200/",
       "webRoot": "${workspaceFolder}"
     }
   ]

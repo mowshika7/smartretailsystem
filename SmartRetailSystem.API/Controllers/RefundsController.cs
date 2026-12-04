@@ -1,7 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using SmartRetail.API.Data;
+using SmartRetailSystem.API.Data;
 using SmartRetail.API.Models;
 
 namespace SmartRetailSystem.API.Controllers

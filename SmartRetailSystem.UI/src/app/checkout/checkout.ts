@@ -11,7 +11,8 @@ interface CartItem {
 
 @Component({
   selector: 'app-checkout',
-  standalone: false,
+  standalone: true,
+  imports: [],
   templateUrl: './checkout.html',
   styleUrl: './checkout.css'
 })

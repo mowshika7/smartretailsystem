@@ -1,6 +1,6 @@
 
 import { Component } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
 interface Order {
   id: string;
   date: string;
@@ -12,7 +12,8 @@ interface Order {
 
 @Component({
   selector: 'app-orders',
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule],
   styleUrl: './orders.css',
   templateUrl: './orders.html',
 })

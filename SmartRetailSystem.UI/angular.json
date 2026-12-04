@@ -9,17 +9,7 @@
   "projects": {
     "SmartRetailSystem.UI": {
       "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "standalone": false
-        },
-        "@schematics/angular:directive": {
-          "standalone": false
-        },
-        "@schematics/angular:pipe": {
-          "standalone": false
-        }
-      },
+      "schematics": {},
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -73,16 +63,10 @@
               "buildTarget": "SmartRetailSystem.UI:build:development"
             }
           },
-          "defaultConfiguration": "development",
-          "options": {
-            "port": 59984
-          }
+          "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "karmaConfig": "karma.conf.js"
-          }
+          "builder": "@angular/build:unit-test"
         }
       }
     }

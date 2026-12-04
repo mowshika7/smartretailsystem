@@ -1,5 +1,5 @@
-
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 interface CartItem {
   id: number;
@@ -14,7 +14,8 @@ interface CartItem {
 
 @Component({
   selector: 'app-cart',
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule],
   styleUrl: './cart.css',
   templateUrl: './cart.html',
 })
@@ -26,20 +27,17 @@ export class Cart implements OnInit {
     this.loadCart();
   }
 
-  // Load cart items from LocalStorage
   loadCart(): void {
     this.cartItems = JSON.parse(
       localStorage.getItem('smartRetailCart') || '[]'
     );
   }
 
-  // Increase product quantity
   increaseQuantity(item: CartItem): void {
     item.quantity++;
     this.saveCart();
   }
 
-  // Decrease product quantity
   decreaseQuantity(item: CartItem): void {
     if (item.quantity > 1) {
       item.quantity--;
@@ -49,16 +47,13 @@ export class Cart implements OnInit {
     }
   }
 
-  // Remove product from cart
   removeItem(item: CartItem): void {
     this.cartItems = this.cartItems.filter(
       product => product.id !== item.id
     );
-
     this.saveCart();
   }
 
-  // Calculate total number of items
   get totalItems(): number {
     return this.cartItems.reduce(
       (total, item) => total + item.quantity,
@@ -66,7 +61,6 @@ export class Cart implements OnInit {
     );
   }
 
-  // Calculate total amount
   get totalAmount(): number {
     return this.cartItems.reduce(
       (total, item) => total + item.price * item.quantity,
@@ -74,7 +68,6 @@ export class Cart implements OnInit {
     );
   }
 
-  // Save updated cart
   saveCart(): void {
     localStorage.setItem(
       'smartRetailCart',
@@ -82,10 +75,8 @@ export class Cart implements OnInit {
     );
   }
 
-  // Clear entire cart
   clearCart(): void {
     this.cartItems = [];
     this.saveCart();
   }
 }
-

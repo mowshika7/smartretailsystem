@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
 interface Refund {
   refundId: string;
   orderId: string;
@@ -11,7 +11,8 @@ interface Refund {
 
 @Component({
   selector: 'app-refunds',
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule],
   styleUrl: './refunds.css',
   templateUrl: './refunds.html',
 })

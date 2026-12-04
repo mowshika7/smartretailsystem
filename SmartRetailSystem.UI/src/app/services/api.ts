@@ -8,18 +8,21 @@ import { Observable } from 'rxjs';
 })
 export class ApiService {
 
-  private apiUrl = 'https://localhost:7195/api';
+  private apiUrl = 'http://localhost:5259/api';
 
   constructor(private http: HttpClient) {}
 
+  // Get Products
   getProducts(): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/Products`);
   }
 
+  // Get Customers
   getCustomers(): Observable<any> {
     return this.http.get(`${this.apiUrl}/Customers`);
   }
 
+  // Get Orders
   getOrders(): Observable<any> {
     return this.http.get(`${this.apiUrl}/Orders`);
   }
@@ -38,6 +41,7 @@ export class ApiService {
     );
   }
 
+  // Get Payments
   getPayments(): Observable<any> {
     return this.http.get(`${this.apiUrl}/Payments`);
   }
@@ -54,7 +58,9 @@ export class ApiService {
     );
   }
 
+  // Get Refunds
   getRefunds(): Observable<any> {
     return this.http.get(`${this.apiUrl}/Refunds`);
   }
 }
+

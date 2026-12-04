@@ -1,7 +1,8 @@
 
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ApiService } from '../services/api';
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 interface BackendProduct {
   productId: number;
   productName: string;
@@ -25,7 +26,8 @@ interface Product {
 
 @Component({
   selector: 'app-products',
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   styleUrl: './products.css',
   templateUrl: './products.html',
 })

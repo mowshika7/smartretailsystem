@@ -1,6 +1,6 @@
 
 import { Component } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
 interface Payment {
   transactionId: string;
   orderId: string;
@@ -12,7 +12,8 @@ interface Payment {
 
 @Component({
   selector: 'app-payments',
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule],
   styleUrl: './payments.css',
   templateUrl: './payments.html',
 })
