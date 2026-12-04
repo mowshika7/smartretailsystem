@@ -13,6 +13,16 @@ namespace SmartRetailSystem.API
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAngular", policy =>
+                {
+                    policy.WithOrigins("http://localhost:4200")
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
+            Console.WriteLine("Environment: " + builder.Environment.EnvironmentName);
 
             // Database connection
             builder.Services.AddDbContext<ApplicationDbContext>(
@@ -28,6 +38,7 @@ namespace SmartRetailSystem.API
             builder.Services.AddScoped<AuthService>();
             builder.Services.AddScoped<TokenService>();
             var jwtKey = builder.Configuration["Jwt:Key"];
+            
 
             if (string.IsNullOrWhiteSpace(jwtKey))
             {
@@ -95,6 +106,8 @@ namespace SmartRetailSystem.API
 
 
             var app = builder.Build();
+
+            app.UseCors("AllowAngular");
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

@@ -33,25 +33,20 @@ namespace SmartRetailSystem.API.Controllers
             {
                 return Unauthorized(new
                 {
-                    message = "Invalid email or password."
+                    message = "Incorrect email or password."
                 });
             }
 
             var token = _tokenService.GenerateToken(user);
 
-            var response = new LoginResponseDto
-            {
-                UserId = user.UserId,
-                FullName = user.FullName,
-                Email = user.Email,
-                Role = user.Role?.RoleName ?? "Staff",
-                Token = token
-            };
-
             return Ok(new
             {
                 message = "Login successful!",
-                user = response
+                userId = user.UserId,
+                fullName = user.FullName,
+                email = user.Email,
+                role = user.Role?.RoleName ?? "Staff",
+                token = token
             });
         }
     }

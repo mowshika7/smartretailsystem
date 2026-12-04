@@ -16,6 +16,8 @@ namespace SmartRetailSystem.API.Data
 
         public DbSet<Role> Roles { get; set; }
 
+        public DbSet<StaffProfile> StaffProfiles { get; set; }
+
         protected override void OnModelCreating(
             ModelBuilder modelBuilder)
         {
@@ -33,6 +35,11 @@ namespace SmartRetailSystem.API.Data
             modelBuilder.Entity<Role>()
                 .HasIndex(r => r.RoleName)
                 .IsUnique();
+
+            modelBuilder.Entity<StaffProfile>()
+                .HasOne<User>()
+                .WithOne()
+                .HasForeignKey<StaffProfile>(s => s.UserId);
         }
     }
 }

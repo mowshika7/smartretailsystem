@@ -1,0 +1,174 @@
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h2>SmartRetail</h2>
+        <span>Management System</span>
+      </div>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <nav>
+
+      <a class="nav-item"
+         routerLink="/admin"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        ▦ <span>Dashboard</span>
+      </a>
+
+      <a class="nav-item"
+         routerLink="/admin/staff"
+         routerLinkActive="active">
+        ♙ <span>Staff Management</span>
+      </a>
+
+      <a class="nav-item"
+         routerLink="/admin/attendance"
+         routerLinkActive="active">
+        ◷ <span>Attendance</span>
+      </a>
+
+      <a class="nav-item"
+         routerLink="/admin/products"
+         routerLinkActive="active">
+        ▣ <span>Products & Inventory</span>
+      </a>
+
+      <a class="nav-item"
+         routerLink="/admin/orders"
+         routerLinkActive="active">
+        ▤ <span>Sales & Orders</span>
+      </a>
+
+      <a class="nav-item"
+         routerLink="/admin/reports"
+         routerLinkActive="active">
+        ▥ <span>Reports & Analytics</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <a class="nav-item"
+         routerLink="/admin/settings"
+         routerLinkActive="active">
+        ⚙ <span>Settings</span>
+      </a>
+
+
+      <button class="nav-item logout-btn" type="button" (click)="logout()">
+        <span>↪</span>
+        <span>Logout</span>
+      </button>
+
+
+    </div>
+
+  </aside>
+
+
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <div>
+        <h2>Admin Dashboard</h2>
+        <p>Welcome back, Administrator!</p>
+      </div>
+
+      <div class="admin-profile">
+        <div class="avatar">A</div>
+        <div>
+          <strong>Administrator</strong>
+          <span>Admin</span>
+        </div>
+      </div>
+
+    </header>
+
+
+    <section class="welcome">
+
+      <div>
+        <h1>Business Overview</h1>
+        <p>Monitor your retail business performance.</p>
+      </div>
+
+      <span class="today">Admin Overview</span>
+
+    </section>
+
+
+    <section class="stats-grid">
+
+      <div class="stat-card">
+        <span>Total Revenue</span>
+        <h2>₹0.00</h2>
+        <small>Overall sales revenue</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Total Orders</span>
+        <h2>0</h2>
+        <small>Orders received</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Total Customers</span>
+        <h2>0</h2>
+        <small>Registered customers</small>
+      </div>
+
+      <div class="stat-card">
+        <span>Total Products</span>
+        <h2>0</h2>
+        <small>Products in catalogue</small>
+      </div>
+
+    </section>
+
+
+    <section class="content-grid">
+
+      <div class="panel">
+        <h3>Sales Performance</h3>
+        <p>Sales analytics will appear here.</p>
+
+        <div class="chart-placeholder">
+          Sales Chart
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Best Selling Products</h3>
+        <p>Top performing products will appear here.</p>
+
+        <div class="empty-state">
+          Product analytics coming soon
+        </div>
+      </div>
+
+    </section>
+
+
+    <section class="panel">
+
+      <h3>Recent Orders</h3>
+      <p>Latest customer orders will appear here.</p>
+
+      <div class="empty-state">
+        Order information will be loaded from the database.
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

@@ -1,0 +1,136 @@
+
+<div class="attendance-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Attendance Management</h1>
+      <p>Monitor daily staff attendance and working hours.</p>
+    </div>
+
+    <button class="export-btn">↓ Export Attendance</button>
+  </header>
+
+
+  <section class="date-section">
+    <div>
+      <span class="date-label">Attendance Date</span>
+      <h3>Daily Attendance Overview</h3>
+    </div>
+
+    <input type="date" aria-label="Select attendance date" />
+  </section>
+
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">♙</div>
+      <div>
+        <span>Total Staff</span>
+        <h2>0</h2>
+        <small>Registered staff members</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon teal">✓</div>
+      <div>
+        <span>Present</span>
+        <h2>0</h2>
+        <small>Staff present today</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">×</div>
+      <div>
+        <span>Absent</span>
+        <h2>0</h2>
+        <small>Staff absent today</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">◷</div>
+      <div>
+        <span>Late Arrivals</span>
+        <h2>0</h2>
+        <small>Staff arrived late</small>
+      </div>
+    </div>
+
+  </section>
+
+
+  <section class="attendance-panel">
+
+    <div class="panel-header">
+      <div>
+        <h2>Daily Attendance Records</h2>
+        <p>View staff check-in and check-out information.</p>
+      </div>
+    </div>
+
+
+    <div class="filter-bar">
+
+      <input type="text"
+             placeholder="Search staff name or ID..."
+             aria-label="Search staff attendance" />
+
+      <select aria-label="Filter attendance status">
+        <option value="">All Attendance Status</option>
+        <option>Present</option>
+        <option>Absent</option>
+        <option>Late</option>
+        <option>Half Day</option>
+      </select>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Staff ID</th>
+            <th>Staff Name</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Working Hours</th>
+            <th>Attendance Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="6" class="empty-state">
+              Attendance records will be loaded from the database.
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <section class="info-panel">
+
+    <div>
+      <h3>Attendance Monitoring</h3>
+      <p>
+        Review staff attendance, identify late arrivals
+        and monitor daily working hours.
+      </p>
+    </div>
+
+    <div class="info-icon">◷</div>
+
+  </section>
+
+</div>

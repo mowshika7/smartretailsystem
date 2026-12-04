@@ -1,0 +1,108 @@
+
+<div class="inventory-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Products & Inventory</h1>
+      <p>Manage your products and monitor stock levels.</p>
+    </div>
+    <button class="primary-btn">+ Add Product</button>
+  </header>
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">▣</div>
+      <div>
+        <span>Total Products</span>
+        <h2>0</h2>
+        <small>Products in catalogue</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon teal">✓</div>
+      <div>
+        <span>Available Stock</span>
+        <h2>0</h2>
+        <small>Units available</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">!</div>
+      <div>
+        <span>Low Stock</span>
+        <h2>0</h2>
+        <small>Products need restocking</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">×</div>
+      <div>
+        <span>Out of Stock</span>
+        <h2>0</h2>
+        <small>Products unavailable</small>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="inventory-panel">
+
+    <div class="panel-header">
+      <div>
+        <h2>Product Inventory</h2>
+        <p>View and manage all registered products.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text"
+             placeholder="Search products..."
+             aria-label="Search products" />
+
+      <select aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option>Electronics</option>
+        <option>Groceries</option>
+        <option>Clothing</option>
+        <option>Accessories</option>
+      </select>
+
+      <select aria-label="Filter by stock status">
+        <option value="">All Stock Status</option>
+        <option>In Stock</option>
+        <option>Low Stock</option>
+        <option>Out of Stock</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock Quantity</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="7" class="empty-state">
+              Product information will be loaded from the database.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+</div>

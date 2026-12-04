@@ -1,0 +1,192 @@
+
+<div class="reports-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Reports & Analytics</h1>
+      <p>Analyze business performance and monitor sales trends.</p>
+    </div>
+
+    <button class="export-btn">↓ Export Reports</button>
+  </header>
+
+
+  <section class="report-filters">
+
+    <div>
+      <label for="reportPeriod">Report Period</label>
+      <select id="reportPeriod">
+        <option>Today</option>
+        <option>This Week</option>
+        <option>This Month</option>
+        <option>This Year</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="reportType">Report Type</label>
+      <select id="reportType">
+        <option>All Reports</option>
+        <option>Sales Report</option>
+        <option>Payment Report</option>
+        <option>Product Report</option>
+        <option>Refund Report</option>
+      </select>
+    </div>
+
+  </section>
+
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">₹</div>
+      <div>
+        <span>Total Revenue</span>
+        <h2>₹0.00</h2>
+        <small>Overall sales revenue</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon teal">▤</div>
+      <div>
+        <span>Total Orders</span>
+        <h2>0</h2>
+        <small>Orders processed</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon indigo">◈</div>
+      <div>
+        <span>Average Order Value</span>
+        <h2>₹0.00</h2>
+        <small>Average revenue per order</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">↩</div>
+      <div>
+        <span>Total Refunds</span>
+        <h2>₹0.00</h2>
+        <small>Refund amount processed</small>
+      </div>
+    </div>
+
+  </section>
+
+
+  <section class="analytics-grid">
+
+    <div class="report-panel">
+
+      <div class="panel-header">
+        <div>
+          <h2>Sales Performance</h2>
+          <p>Revenue trends over the selected period.</p>
+        </div>
+      </div>
+
+      <div class="chart-placeholder">
+        <div class="chart-icon">▥</div>
+        <h3>Sales Chart</h3>
+        <p>Sales analytics will be displayed here.</p>
+      </div>
+
+    </div>
+
+
+    <div class="report-panel">
+
+      <div class="panel-header">
+        <div>
+          <h2>Payment Summary</h2>
+          <p>Payment method performance.</p>
+        </div>
+      </div>
+
+      <div class="payment-list">
+
+        <div class="payment-item">
+          <span>Cash Payments</span>
+          <strong>₹0.00</strong>
+        </div>
+
+        <div class="payment-item">
+          <span>Card Payments</span>
+          <strong>₹0.00</strong>
+        </div>
+
+        <div class="payment-item">
+          <span>Online Payments</span>
+          <strong>₹0.00</strong>
+        </div>
+
+        <div class="payment-item">
+          <span>Other Payments</span>
+          <strong>₹0.00</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="report-panel product-report">
+
+    <div class="panel-header">
+      <div>
+        <h2>Product Performance</h2>
+        <p>Identify best-selling and low-performing products.</p>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Units Sold</th>
+            <th>Total Revenue</th>
+            <th>Performance</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="5" class="empty-state">
+              Product performance data will be loaded from the database.
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <section class="report-panel refund-report">
+
+    <div class="panel-header">
+      <div>
+        <h2>Refund Summary</h2>
+        <p>Monitor processed and pending refunds.</p>
+      </div>
+    </div>
+
+    <div class="refund-placeholder">
+      Refund analytics will appear here.
+    </div>
+
+  </section>
+
+</div>
